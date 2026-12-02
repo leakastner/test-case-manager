@@ -53,6 +53,11 @@
 - **טכנולוגיה:** HTML, CSS ו-JavaScript סטטיים, בלי שרת ובלי build. האתר נפתח מקובץ מקומי ב-Chrome או ב-Edge.
 - **גרסה 2, שאלה פתוחה:** איפה יישמר מפתח ה-API, בדפדפן או בשרת מקומי קטן. ראו SPEC.md, סעיף 8.
 
+## Git ו-GitHub
+- המאגר: https://github.com/leakastner/test-case-manager (ענף `main`). ה-commit הראשון (`0f9b531`) הועלה ב-2026-12-02.
+- `.gitignore` מוציא את `node_modules`, `test-results`, `playwright-report` ו-`test-reports`.
+- ההתחברות ל-GitHub שמורה ב-Windows Credential Manager, ולכן `git push` לא מבקש התחברות מחדש.
+
 ## הרצת האתר
 לחיצה כפולה על `index.html`, או פתיחה ב-Chrome או ב-Edge. הנתונים שייכים לדפדפן ולמיקום הקובץ.
 
