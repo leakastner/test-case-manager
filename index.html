@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ניהול תרחישי בדיקה</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <button type="button" class="brand" id="home-btn">ניהול תרחישי בדיקה</button>
+    <div class="header-actions">
+      <button type="button" id="new-case-btn" class="btn btn-primary">+ תרחיש חדש</button>
+      <button type="button" id="export-json-btn" class="btn">ייצוא JSON</button>
+      <button type="button" id="import-json-btn" class="btn">ייבוא JSON</button>
+      <button type="button" id="export-csv-btn" class="btn">ייצוא CSV</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <!-- רשימת תרחישים -->
+    <section id="list-view">
+      <div id="empty-state" class="empty-state" hidden>
+        <p>עדיין אין תרחישי בדיקה.</p>
+        <button type="button" id="first-case-btn" class="btn btn-primary">צור תרחיש ראשון</button>
+      </div>
+
+      <div id="list-controls">
+        <div id="summary" class="summary"></div>
+
+        <div class="toolbar">
+          <input type="search" id="search-input" placeholder="חיפוש לפי כותרת או ID" aria-label="חיפוש">
+          <select id="filter-priority" aria-label="סינון לפי עדיפות"></select>
+          <select id="filter-status" aria-label="סינון לפי סטטוס"></select>
+          <select id="filter-type" aria-label="סינון לפי סוג"></select>
+          <button type="button" id="clear-filters-btn" class="btn btn-link" hidden>ניקוי סינון</button>
+        </div>
+
+        <div id="no-results" class="empty-state" hidden>
+          <p>לא נמצאו תרחישים שתואמים לחיפוש או לסינון.</p>
+        </div>
+
+        <div id="table-wrap" class="table-wrap">
+          <table class="cases-table">
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" data-sort="id">ID <span class="sort-ind"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="title">כותרת <span class="sort-ind"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="priority">עדיפות <span class="sort-ind"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="status">סטטוס <span class="sort-ind"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="type">סוג <span class="sort-ind"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="updatedAt">תאריך עדכון <span class="sort-ind"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="cases-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- יצירה ועריכה -->
+    <section id="form-view" hidden>
+      <h1 id="form-title" class="page-title"></h1>
+      <form id="case-form" class="card" novalidate>
+        <div class="field">
+          <label for="f-title">כותרת <span class="req">*</span></label>
+          <input type="text" id="f-title" maxlength="200">
+          <div class="field-error" id="err-title"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-pre">תנאים מקדימים</label>
+          <textarea id="f-pre" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="label">צעדים <span class="req">*</span></span>
+          <ol id="steps-list" class="steps-list"></ol>
+          <button type="button" id="add-step-btn" class="btn btn-small">+ הוסף צעד</button>
+          <div class="field-error" id="err-steps"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-expected">תוצאה צפויה <span class="req">*</span></label>
+          <textarea id="f-expected" rows="3"></textarea>
+          <div class="field-error" id="err-expected"></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-priority">עדיפות</label>
+            <select id="f-priority"></select>
+          </div>
+          <div class="field">
+            <label for="f-status">סטטוס</label>
+            <select id="f-status"></select>
+          </div>
+          <div class="field">
+            <label for="f-type">סוג</label>
+            <select id="f-type"></select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">שמור</button>
+          <button type="button" id="cancel-btn" class="btn">ביטול</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- צפייה בתרחיש -->
+    <section id="detail-view" hidden>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-message"></p>
+    <div id="dialog-buttons" class="dialog-buttons"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
